@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partido de Daniel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="title-wrap">
+        <h1 id="appTitle">Partido de Daniel</h1>
+        <p id="appSubtitle">
+          Registro rápido de eventos para seguir lo que hace Daniel durante el partido.
+        </p>
+      </div>
+
+      <div class="top-controls">
+        <div class="control-card">
+          <label for="languageSelect" id="languageLabel">Idioma</label>
+          <select id="languageSelect">
+            <option value="es" selected>Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <div class="control-card">
+          <label for="teamSelect" id="sideLabel">Lado del evento</label>
+          <select id="teamSelect">
+            <option value="home" id="sideHomeOption">Daniel / su equipo</option>
+            <option value="away" id="sideAwayOption">Rival</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <section class="card create-card">
+      <h2 id="customEventTitle">Crear botón de evento</h2>
+
+      <div class="custom-grid">
+        <div>
+          <label for="newEventName" id="newEventNameLabel">Nombre del evento</label>
+          <input id="newEventName" type="text" placeholder="Ejemplo: Casi marca" />
+        </div>
+
+        <div>
+          <label for="newEventHint" id="newEventHintLabel">Nota corta</label>
+          <input id="newEventHint" type="text" placeholder="Ejemplo: Gran ocasión de Daniel" />
+        </div>
+
+        <label class="checkbox-row">
+          <input id="newEventAddsScore" type="checkbox" />
+          <span id="newEventAddsScoreText">Suma al marcador</span>
+        </label>
+
+        <button id="addEventBtn" class="btn btn-green">Añadir botón</button>
+      </div>
+
+      <p class="small-note" id="customEventNote">
+        Todo se guarda automáticamente, incluso si la página se recarga por accidente.
+      </p>
+    </section>
+
+    <section class="card event-main-card">
+      <div class="section-head">
+        <div>
+          <h2 id="recordTitle">Eventos de Daniel</h2>
+          <div class="hero-last-event" id="quickInfo">Sin eventos todavía.</div>
+        </div>
+
+        <div class="event-count-badge">
+          <span id="eventCountLabel">Botones</span>
+          <strong id="eventCountValue">0</strong>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-state-title" id="emptyStateTitle">Todavía no hay botones</div>
+        <div class="empty-state-text" id="emptyStateText">
+          Crea arriba botones como “Casi marca”, “Buen pase”, “Recuperación”, “Tiro”, “Asistencia” o cualquier evento que el abuelo quiera recordar.
+        </div>
+      </div>
+
+      <div id="eventGrid" class="event-grid"></div>
+    </section>
+
+    <section class="controls">
+      <button id="undoBtn" class="btn btn-red">Deshacer último</button>
+      <button id="resetBtn" class="btn btn-red">Reiniciar partido</button>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="card">
+        <h2 id="summaryTitle">Resumen rápido</h2>
+        <div id="summaryGrid" class="summary-grid"></div>
+      </div>
+
+      <div class="card score-card">
+        <h2 id="scoreTitle">Marcador</h2>
+        <div class="score-panel">
+          <div class="score-box">
+            <div class="score-label" id="homeNameDisplay">Daniel / su equipo</div>
+            <div class="score-value" id="homeScore">0</div>
+          </div>
+          <div class="score-middle">VS</div>
+          <div class="score-box">
+            <div class="score-label" id="awayNameDisplay">Rival</div>
+            <div class="score-value" id="awayScore">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card log-card">
+        <h2 id="logTitle">Registro</h2>
+        <div id="log" class="log"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
